@@ -146,9 +146,12 @@ def ring_path(ring):
 
 
 def spaced(marks, width):
-    """The gate labels that fit: one that would sit on an earlier label keeps only its dot."""
+    """The gate labels that fit: one that would sit on an earlier label, or be cut by the edge of
+    the frame, keeps only its dot."""
     placed = []
     for x, y, ref in sorted(set(marks)):
+        if not (width * 0.016 < x < width * 0.984 and width * 0.017 < y < width * (ASPECT - 0.003)):
+            continue
         if all(abs(x - px) > width * 0.027 or abs(y - py) > width * 0.013 for px, py, _ in placed):
             placed.append((x, y, ref))
     return placed

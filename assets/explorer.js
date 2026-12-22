@@ -22,8 +22,9 @@ const airports = [...document.querySelectorAll('.airports [data-plan]')].map((it
 
 let current = airports[0];
 let request = 0;
-let autoPanUntil = 0;
+let pan = { target: 0, distance: 0 };
 let panned = false;
+let shownWidth = view.clientWidth;
 
 const press = (buttons, active) => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === active)));
 
@@ -40,8 +41,9 @@ function marks(kind) {
 
 // Moves the plan without counting as the reader panning it.
 function panTo(left, behavior = 'auto') {
-  autoPanUntil = performance.now() + 1000;
-  view.scrollTo({ left, behavior });
+  const target = Math.max(0, Math.min(view.scrollWidth - view.clientWidth, left));
+  pan = { target, distance: Math.abs(view.scrollLeft - target) };
+  view.scrollTo({ left: target, behavior });
 }
 
 // On screens narrower than the plan, bring the busiest part into view, clear of the floor picker.
@@ -60,6 +62,12 @@ function reveal(kinds) {
   panTo(best, calm.matches ? 'auto' : 'smooth');
 }
 
+// After the plan, floor or screen changes: keep the highlight in view, or anything at all.
+function settle() {
+  const { browse: kind } = stage.dataset;
+  reveal(kind ? [kind] : [...browse.children].map((button) => button.dataset.kind));
+}
+
 function highlight(button) {
   press([...browse.children], button);
   if (!button) {
@@ -72,7 +80,7 @@ function highlight(button) {
   stage.dataset.browse = kind;
   result.textContent = `${button.textContent}: ${marks(kind).length} highlighted on the plan.`;
   checkPan();
-  reveal([kind]);
+  settle();
 }
 
 // Runs whenever the plan or floor changes: a floor with no mapped shops can't highlight them.
@@ -83,7 +91,7 @@ function refresh(floor) {
   buttons.forEach((button) => { button.disabled = !marks(button.dataset.kind).length; });
   const active = buttons.find((button) => button.getAttribute('aria-pressed') === 'true');
   if (active) highlight(active.disabled ? null : active);
-  if (!stage.dataset.browse) reveal(buttons.map((button) => button.dataset.kind));
+  else settle();
 }
 
 function showFloor(button) {
@@ -113,10 +121,14 @@ function setUpPlan() {
 // Whole and drawable: a cut-off file parses with an error, and floors need exactly one open.
 function isPlan(svg) {
   const file = new DOMParser().parseFromString(svg, 'image/svg+xml');
+  const plan = file.documentElement;
+  const [, , width, height] = (plan.getAttribute('viewBox') ?? '').split(' ').map(Number);
   const levels = [...file.querySelectorAll('[data-floor]')];
   return !file.querySelector('parsererror')
-    && file.documentElement.matches('svg.plan[viewBox][data-focus]')
-    && file.querySelector('path.terminal') !== null
+    && plan.matches('svg.plan')
+    && width > 0 && height > 0
+    && Number(plan.dataset.focus) > 0
+    && Boolean(file.querySelector('path.terminal')?.getAttribute('d'))
     && (!levels.length || levels.filter((level) => !level.hasAttribute('hidden')).length === 1);
 }
 
@@ -175,12 +187,29 @@ function checkPan() {
   hint.hidden = !pans || panned || 'browse' in stage.dataset;
 }
 view.addEventListener('scroll', () => {
-  if (performance.now() < autoPanUntil) return;
+  if (view.clientWidth !== shownWidth) return;
+  // Closing in on where the page sent it, or resting there, is not the reader panning.
+  const distance = Math.abs(view.scrollLeft - pan.target);
+  if (distance <= pan.distance + 2) {
+    pan.distance = distance;
+    return;
+  }
   panned = true;
   checkPan();
 }, { passive: true });
-new ResizeObserver(checkPan).observe(view);
+new ResizeObserver(() => {
+  if (view.clientWidth === shownWidth) return;
+  shownWidth = view.clientWidth;
+  checkPan();
+  settle();
+}).observe(view);
+
+// Tabbing along a strip that scrolls: bring the whole button clear of the edge.
+[browse, document.querySelector('.airports')].forEach((strip) => strip.addEventListener('focusin', ({ target }) => {
+  if (target.matches(':focus-visible')) target.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'instant' });
+}));
 
 press(airports, current);
 setUpPlan();
 browse.hidden = false;
+checkPan();

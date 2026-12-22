@@ -284,6 +284,11 @@ main:has(> .band:last-of-type) + .footer { margin-top: 0; border-top: 0; }
   .hero-copy { margin-top: 24px; max-width: 600px; }
 }
 
+@media (max-width: 980px) {
+  .airports { grid-template-columns: repeat(11, 88px); overflow-x: auto; scrollbar-width: none; scroll-padding-right: 64px; padding-right: 48px; mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent); }
+  .airports::-webkit-scrollbar { display: none; }
+}
+
 @media (max-width: 900px) {
   .explorer-copy h2, .explorer-copy div,
   .split-head h2, .split-head .lead, .more-head, .more,
@@ -291,8 +296,6 @@ main:has(> .band:last-of-type) + .footer { margin-top: 0; border-top: 0; }
   .hero { padding-top: 48px; }
   .directions .shot, .more { margin-top: 40px; }
   .quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .airports { grid-template-columns: repeat(11, 88px); overflow-x: auto; scrollbar-width: none; padding-right: 48px; mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent); }
-  .airports::-webkit-scrollbar { display: none; }
   .band-plan { display: none; }
   .panel { padding: 40px; }
   .stage-bar { flex-wrap: wrap; }
@@ -341,10 +344,11 @@ main:has(> .band:last-of-type) + .footer { margin-top: 0; border-top: 0; }
   .roomy { display: none; }
 }
 
-@media (max-width: 349px) {
+@media (max-width: 359px) {
   .hero-copy .ctas .btn { padding: 0 6px; }
   .browse { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .browse button { flex: none; padding: 0 12px; }
+  .browse button:focus-visible { outline-offset: -3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -28,7 +28,12 @@ class PublishedPlans(unittest.TestCase):
             with self.subTest(code):
                 root = ET.parse(plans.OUT / f"{code.lower()}.svg").getroot()
                 self.assertEqual(root.tag, f"{SVG}svg")
-                self.assertTrue(root.findall(f"{SVG}path[@class='terminal']"))
+                self.assertTrue(root.find(f"{SVG}path[@class='terminal']").get("d"))
+                width, height = map(int, root.get("viewBox").split()[2:])
+                self.assertTrue(width > 0 and height > 0)
+                self.assertTrue(0 < float(root.get("data-focus")) < 1)
+                for label in root.iter(f"{SVG}text"):
+                    self.assertTrue(0 < int(label.get("x")) < width and 0 < int(label.get("y")) < height)
                 floors = root.findall(f"{SVG}g[@data-floor]")
                 if floors:
                     self.assertEqual(sum("hidden" not in g.attrib for g in floors), 1)
