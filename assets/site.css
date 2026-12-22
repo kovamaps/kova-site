@@ -166,12 +166,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .floors [aria-pressed="true"], .floors [aria-pressed="true"]:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
 
-.airports { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); margin-top: 16px; }
+.airports { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); margin-top: 16px; }
 .airports li > * {
   display: block; width: 100%; padding: 16px 0; border: 0; border-top: 2px solid var(--line);
   background: none; font-size: var(--body); font-weight: 700; line-height: 1.5; text-align: left;
 }
-.airports li:not([data-plan]) { color: var(--muted); }
 .airports button:focus-visible { outline-offset: -2px; }
 .airports small { display: block; font-size: var(--small); font-weight: 500; color: var(--muted); }
 .airports button:hover { border-color: var(--muted); }
@@ -285,7 +284,7 @@ main:has(> .band:last-of-type) + .footer { margin-top: 0; border-top: 0; }
 }
 
 @media (max-width: 980px) {
-  .airports { grid-template-columns: repeat(11, 88px); overflow-x: auto; scrollbar-width: none; scroll-padding-right: 64px; padding-right: 48px; mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent); }
+  .airports { grid-template-columns: repeat(10, 88px); overflow-x: auto; scrollbar-width: none; scroll-padding-right: 64px; padding-right: 64px; mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent); }
   .airports::-webkit-scrollbar { display: none; }
 }
 

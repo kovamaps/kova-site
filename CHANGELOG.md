@@ -14,6 +14,9 @@ Kova Maps uses one version number across iPhone, Android and the web.
 - The homepage opens on real airport plans instead of an illustration. Switch between ten airports, change floor where floors are mapped, and highlight gates, food, shops or restrooms. The plans are drawn from the OpenStreetMap data published here for the apps.
 - The font is served from this site, so pages no longer load anything from Google Fonts.
 - The privacy table fits on phones, and the menu links to indoor maps.
+- The airport list on the homepage holds only the ten airports with a plan to preview. London Heathrow, which the app maps too, is mentioned below it.
+- The privacy policy now says what the app does with speed trap reports: when you're signed in they are shared with other signed-in drivers, like any traffic report. It said they never left your device. The homepage says you need to be signed in to see reports.
+- The terms say Kova Maps where they still used the app's old name.
 
 ## Site 1.1.1 — November 2026
 

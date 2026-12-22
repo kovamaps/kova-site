@@ -5,7 +5,7 @@ permalink: /terms
 
 # Kova Maps Terms of Use
 
-**Effective date:** November 8, 2026
+**Effective date:** December 22, 2026
 
 These terms cover your use of the Kova Maps app ("Kova Maps"), made by Daniel Lantigua ("I", "me"). By using Kova Maps you agree to them. Apple's [Licensed Application End User License Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) also applies. Where the two conflict, these terms apply, to the extent Apple's EULA allows.
 
@@ -32,11 +32,11 @@ Kova Maps shows content from third parties, including map data, place informatio
 
 ## 5. Disclaimer
 
-WAYPOINT IS PROVIDED "AS IS" AND "AS AVAILABLE," WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING ACCURACY, RELIABILITY, AVAILABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. I don't promise that Kova Maps will be error-free or always available.
+KOVA MAPS IS PROVIDED "AS IS" AND "AS AVAILABLE," WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING ACCURACY, RELIABILITY, AVAILABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. I don't promise that Kova Maps will be error-free or always available.
 
 ## 6. Limitation of liability
 
-TO THE FULLEST EXTENT ALLOWED BY LAW, I WON'T BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR FOR ANY TRAFFIC CITATIONS, ACCIDENTS, INJURIES, OR PROPERTY DAMAGE ARISING FROM YOUR USE OF WAYPOINT. MY TOTAL LIABILITY FOR ANY CLAIM IS LIMITED TO THE AMOUNT YOU PAID FOR WAYPOINT (WHICH IS ZERO, SINCE IT'S FREE). Some places don't allow these limits, so they may not apply to you.
+TO THE FULLEST EXTENT ALLOWED BY LAW, I WON'T BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR FOR ANY TRAFFIC CITATIONS, ACCIDENTS, INJURIES, OR PROPERTY DAMAGE ARISING FROM YOUR USE OF KOVA MAPS. MY TOTAL LIABILITY FOR ANY CLAIM IS LIMITED TO THE AMOUNT YOU PAID FOR KOVA MAPS (WHICH IS ZERO, SINCE IT'S FREE). Some places don't allow these limits, so they may not apply to you.
 
 ## 7. Changes and termination
 
