@@ -220,9 +220,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .split-head h2 { grid-column: 1 / 7; }
 .split-head .lead { grid-column: 7 / -1; align-self: end; }
 .places { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: 48px; }
-.places .web { grid-column: span 3; position: relative; }
-.places .web img { position: absolute; inset: 0; }
-.places .phone { aspect-ratio: 390 / 844; }
+.places .web { grid-column: span 3; aspect-ratio: 16 / 10; }
+.places .phone { position: relative; }
+.places .phone img { position: absolute; inset: 0; }
 .quad li { color: var(--muted); }
 .quad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: 32px; }
 
@@ -305,7 +305,7 @@ main:has(> .band:last-of-type) + .footer { margin-top: 0; border-top: 0; }
   .airports { margin-right: -20px; }
   .places { grid-template-columns: 1fr; }
   .places .web { display: none; }
-  .places .phone { width: 100%; max-width: 320px; margin: 0 auto; }
+  .places .phone { width: 100%; max-width: 320px; aspect-ratio: 390 / 760; margin: 0 auto; }
   .directions .shot { aspect-ratio: 1; }
   .quad { gap: 16px 20px; }
   .more, .promise { grid-template-columns: 1fr; gap: 24px; }
