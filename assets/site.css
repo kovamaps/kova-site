@@ -348,7 +348,8 @@ main:has(> .band:last-of-type) + .footer { margin-top: 0; border-top: 0; }
   .hero-copy .ctas .btn { padding: 0 6px; }
   .browse { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .browse button { flex: none; padding: 0 12px; }
-  .browse button:focus-visible { outline-offset: -3px; }
+  .browse button:focus-visible { outline-offset: -4px; }
+  .browse [aria-pressed="true"]:focus-visible { outline-color: var(--on-accent); }
 }
 
 @media (prefers-reduced-motion: reduce) {

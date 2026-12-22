@@ -74,6 +74,7 @@ function highlight(button) {
     delete stage.dataset.browse;
     result.textContent = '';
     checkPan();
+    settle();
     return;
   }
   const { kind } = button.dataset;
@@ -200,14 +201,18 @@ view.addEventListener('scroll', () => {
 new ResizeObserver(() => {
   if (view.clientWidth === shownWidth) return;
   shownWidth = view.clientWidth;
+  pan = { target: view.scrollLeft, distance: 0 }; // the browser may have clamped the position
   checkPan();
   settle();
 }).observe(view);
 
-// Tabbing along a strip that scrolls: bring the whole button clear of the edge.
-[browse, document.querySelector('.airports')].forEach((strip) => strip.addEventListener('focusin', ({ target }) => {
-  if (target.matches(':focus-visible')) target.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'instant' });
-}));
+// Keyboard focus in a strip that scrolls: keep the whole button clear of the edge.
+[browse, document.querySelector('.airports')].forEach((strip) => {
+  const follow = () => strip.querySelector(':focus-visible')
+    ?.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'instant' });
+  strip.addEventListener('focusin', follow);
+  new ResizeObserver(follow).observe(strip);
+});
 
 press(airports, current);
 setUpPlan();
