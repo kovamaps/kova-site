@@ -8,8 +8,11 @@ assets/plans/. Run it by hand when a plan should be refreshed:
     python3 scripts/build_homepage_plans.py
 
 Coordinates are metres from the frame's top left corner. Colours come from the page's CSS,
-so the files carry class names only. Floors are <g data-floor="N">; shapes with no floor in
-OpenStreetMap (mostly terminal outlines) are drawn on every floor.
+so the files carry class names only.
+
+Floors are <g data-floor="N">, over terminal outlines shared by every floor. Anything else that
+OpenStreetMap gives no floor is left out of those plans, since its floor isn't known. An airport
+where that would drop many gates, or with one floor mapped, gets a single plan of all floors.
 """
 import glob
 import json
@@ -28,17 +31,18 @@ CELL = 0.006
 AIRPORTS = {
     "ATL": (33.6407, -84.4312, 2400, 0.31),
     "LAX": (33.9429, -118.4028, 1900, 0.2),
-    "ORD": (41.9766, -87.9024, 1530, 0.52),
+    "ORD": (41.9766, -87.9024, 1530, 0.24),
     "DFW": (32.8990, -97.0403, 2700, 0.43),
     "MIA": (25.7952, -80.2790, 1900, 0.5),
-    "MCO": (28.4312, -81.3081, 2900, 0.25),
-    "TPA": (27.9785, -82.5335, 2100, 0.36),
+    "MCO": (28.4331, -81.3081, 1800, 0.17),
+    "TPA": (27.9780, -82.5353, 1600, 0.35),
     "JFK": (40.6440, -73.7822, 2500, 0.55),
     "LGA": (40.7738, -73.8722, 1500, 0.55),
-    "EWR": (40.6912, -74.1765, 2500, 0.5),
+    "EWR": (40.6920, -74.1770, 2050, 0.52),
 }
 ASPECT = 520 / 1200
 MIN_DETAIL = 0.08
+MAX_UNKNOWN_GATES = 0.25
 
 FOOD = {"restaurant", "fast_food", "cafe", "bar", "pub", "food_court", "ice_cream"}
 FOOD_SHOPS = {"coffee", "bakery", "confectionery", "chocolate", "deli"}
@@ -168,8 +172,10 @@ def draw(code):
         if not what:
             continue
         on = floors(tags)
-        if what == "terminal" or on is None:
-            on = ["all"]
+        if what == "terminal":
+            on = ["shared"]
+        elif on is None:
+            on = ["unknown"]
         if element["type"] == "node":
             x, y = project((element["lat"], element["lon"]))
             if not inside(x, y):
@@ -190,7 +196,7 @@ def draw(code):
             for floor in on:
                 shapes.setdefault((floor, what), []).append(path)
 
-    numbered = sorted({f for f, _ in [*shapes, *dots] if f != "all"} | {f for f in gates if f != "all"})
+    numbered = sorted(f for f in {f for f, _ in [*shapes, *dots]} | set(gates) if isinstance(f, int))
     order = ("terminal", "hall", "room", "shop", "food", "restroom")
 
     def layer(floor):
@@ -205,15 +211,26 @@ def draw(code):
     # A stray lift or stairwell isn't worth a button: keep floors with real detail, and open on
     # the most detailed one.
     size = {f: len(layer(f)) for f in numbered}
-    main = max(size, key=size.get, default=None)
+    main = max(size, key=size.get)
     kept = [f for f in numbered if size[f] >= size[main] * MIN_DETAIL]
-    body = layer("all") + "".join(
-        f'<g data-floor="{f}"{"" if f == main else " hidden"}>{layer(f)}</g>' for f in kept)
+    unknown = len(gates.get("unknown", [])) / max(1, sum(map(len, gates.values())))
+    if len(kept) > 1 and unknown <= MAX_UNKNOWN_GATES:
+        body = layer("shared") + "".join(
+            f'<g data-floor="{f}"{"" if f == main else " hidden"}>{layer(f)}</g>' for f in kept)
+    else:
+        kept = "all"
+        for store in (shapes, dots):
+            for (floor, what), paths in list(store.items()):
+                if floor not in ("merged", "shared"):
+                    merged = store.setdefault(("merged", what), [])
+                    merged += [p for p in paths if p not in merged]
+        gates["merged"] = [g for marks in list(gates.values()) for g in marks]
+        body = layer("shared") + layer("merged")
     svg = (f'<svg class="plan" viewBox="0 0 {width} {height}" data-focus="{focus}" preserveAspectRatio="xMidYMid slice" '
-           f'style="--unit:{width / 1200:.3g}" aria-hidden="true">{body}</svg>\n')
+           f'style="--unit:{width / 1200:.3g}" role="img" aria-label="Airport floor plan">{body}</svg>\n')
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{code.lower()}.svg").write_text(svg)
-    print(f"{code}: {len(svg) / 1024:.0f} KB, floors {kept}, opens on {main}")
+    print(f"{code}: {len(svg) / 1024:.0f} KB, floors {kept}, {unknown:.0%} of gates without one")
 
 
 if __name__ == "__main__":

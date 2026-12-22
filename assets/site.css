@@ -95,6 +95,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lead { font-size: var(--lead); line-height: 1.5; color: var(--muted); }
 .section { padding-top: var(--section); }
 
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 16px; z-index: 30; padding: 8px 16px; background: var(--bg); }
 
@@ -137,11 +138,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stage-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; min-height: 72px; padding: 16px 16px 16px 24px; border-bottom: 1px solid var(--line); }
 .place { font-weight: 700; }
 .stage-map { position: relative; height: 520px; overflow: hidden; }
-.stage-view { height: 100%; overflow: auto hidden; scrollbar-width: none; }
-.stage-view::-webkit-scrollbar { display: none; }
+.stage-view { height: 100%; overflow: auto hidden; scrollbar-width: thin; scrollbar-color: var(--plan-outline) transparent; }
+.stage-view:focus-visible { outline-offset: -2px; border-radius: 0 0 var(--radius) var(--radius); }
 .stage .plan { width: 100%; min-width: 1200px; height: 100%; }
-.stage-view { transition: opacity .2s; }
-.stage.loading .stage-view { opacity: 0; }
+.hint { position: absolute; left: 16px; bottom: 16px; padding: 8px 12px; border-radius: var(--radius-control); background: var(--ink); color: var(--bg); font-size: var(--small); font-weight: 600; line-height: 1.4; pointer-events: none; }
 
 .browse { display: flex; gap: 8px; }
 .browse button, .floors button {
@@ -171,7 +171,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: block; width: 100%; padding: 16px 0; border: 0; border-top: 2px solid var(--line);
   background: none; font-size: var(--body); font-weight: 700; line-height: 1.5; text-align: left;
 }
-.airports span { color: var(--muted); }
+.airports li:not([data-plan]) { color: var(--muted); }
+.airports button:focus-visible { outline-offset: -2px; }
 .airports small { display: block; font-size: var(--small); font-weight: 500; color: var(--muted); }
 .airports button:hover { border-color: var(--muted); }
 .airports [aria-pressed="true"], .airports [aria-pressed="true"]:hover { border-color: var(--accent); color: var(--accent); }
@@ -200,6 +201,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stage[data-browse] :is(.shop, .food, .restroom, .gate) { opacity: .12; }
 .stage[data-browse="shop"] .shop, .stage[data-browse="food"] .food,
 .stage[data-browse="restroom"] .restroom, .stage[data-browse="gate"] .gate { opacity: 1; }
+.stage[data-browse] .dot { stroke-width: calc(var(--u) * 10); }
+.stage[data-browse] .gate .dot { stroke: var(--accent); stroke-width: calc(var(--u) * 7); }
+.stage[data-browse="gate"] .gate text { fill: var(--accent); }
 
 /* Screenshots */
 .shot { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
@@ -220,7 +224,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .split-head h2 { grid-column: 1 / 7; }
 .split-head .lead { grid-column: 7 / -1; align-self: end; }
 .places { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: 48px; }
-.places .web { grid-column: span 3; aspect-ratio: 16 / 10; }
+.places .web { grid-column: span 3; aspect-ratio: 1260 / 800; }
+.places .web img { object-position: center top; }
 .places .phone { position: relative; }
 .places .phone img { position: absolute; inset: 0; }
 .quad li { color: var(--muted); }
@@ -274,12 +279,16 @@ main:has(> .band:last-of-type) + .footer { margin-top: 0; border-top: 0; }
 .footer nav a { color: var(--ink); font-weight: 600; }
 .footer p + p { margin-top: 8px; }
 
+@media (max-width: 1024px) {
+  .hero h1, .hero-copy { grid-column: 1 / -1; }
+  .hero-copy { margin-top: 24px; max-width: 600px; }
+}
+
 @media (max-width: 900px) {
-  .hero h1, .hero-copy, .explorer-copy h2, .explorer-copy div,
+  .explorer-copy h2, .explorer-copy div,
   .split-head h2, .split-head .lead, .more-head, .more,
   .directions .copy, .directions .shot { grid-column: 1 / -1; }
   .hero { padding-top: 48px; }
-  .hero-copy { margin-top: 24px; max-width: 560px; }
   .directions .shot, .more { margin-top: 40px; }
   .quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .airports { grid-template-columns: repeat(11, 88px); overflow-x: auto; scrollbar-width: none; }
@@ -289,23 +298,31 @@ main:has(> .band:last-of-type) + .footer { margin-top: 0; border-top: 0; }
   .stage-bar { flex-wrap: wrap; }
 }
 
+@media (max-width: 760px) {
+  .nav-links a:not(.btn) { display: none; }
+}
+
 @media (max-width: 600px) {
-  :root { --section: 80px; }
+  :root { --section: 80px; --lead: 1.125rem; }
   .wrap { padding: 0 20px; }
   .page { padding: 48px 20px 0; }
   .nav .wrap { height: 64px; }
-  .nav-links a:not(.btn) { display: none; }
-  .hero .btn, .band .btn { width: 100%; }
-  .hero .ctas, .band .ctas { gap: 12px; }
-  .explorer { padding-top: 40px; }
-  .stage-bar { padding: 16px; }
-  .browse { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .hero { padding-top: 32px; }
+  .hero-copy { margin-top: 16px; }
+  .hero-copy .ctas { margin-top: 16px; }
+  .ctas { gap: 8px; }
+  .ctas .btn { flex: 1 1 auto; padding: 0 12px; font-size: var(--small); }
+  .explorer { padding-top: 24px; }
+  .stage-bar { padding: 12px 12px 16px; gap: 8px; }
+  .place { padding-left: 4px; }
+  .browse { width: 100%; flex-wrap: wrap; gap: 4px; }
+  .browse button { flex: 1 1 auto; gap: 4px; padding: 0 4px; }
   .stage-map { height: 440px; }
   .stage .plan { --u: calc(var(--unit) * 1.15px); min-width: 1015px; }
   .airports { margin-right: -20px; }
-  .places { grid-template-columns: 1fr; }
+  .places { grid-template-columns: 1fr; margin-top: 40px; }
   .places .web { display: none; }
-  .places .phone { width: 100%; max-width: 320px; aspect-ratio: 390 / 760; margin: 0 auto; }
+  .places .phone { width: 100%; max-width: 320px; aspect-ratio: 390 / 804; margin: 0 auto; }
   .directions .shot { aspect-ratio: 1; }
   .quad { gap: 16px 20px; }
   .more, .promise { grid-template-columns: 1fr; gap: 24px; }

@@ -23,7 +23,8 @@ description: Indoor maps for 11 major airports, live reports from other drivers,
   <div class="wrap">
     <div class="stage" id="stage" data-version="?v={{ site.site_version }}">
       <div class="stage-bar">
-        <p class="place" role="status">Chicago O'Hare</p>
+        <p class="place" role="status">Chicago O'Hare, floor 1</p>
+        <p class="result sr-only" role="status"></p>
         <div class="browse" role="group" aria-label="Highlight on the plan" hidden>
           <button type="button" data-kind="gate" aria-pressed="false">Gates</button>
           <button type="button" data-kind="food" aria-pressed="false">Food</button>
@@ -34,25 +35,26 @@ description: Indoor maps for 11 major airports, live reports from other drivers,
       <div class="stage-map">
         <div class="stage-view">{% include_relative assets/plans/ord.svg %}</div>
         <div class="floors" role="group" aria-label="Floor" hidden></div>
+        <p class="hint" hidden>Scroll sideways for more</p>
       </div>
     </div>
     <ul class="airports" aria-label="Airports with indoor maps">
-      <li><button type="button" data-plan="ord" data-name="Chicago O'Hare" aria-pressed="true">ORD<small>Chicago</small></button></li>
-      <li><button type="button" data-plan="atl" data-name="Atlanta" aria-pressed="false">ATL<small>Atlanta</small></button></li>
-      <li><button type="button" data-plan="lax" data-name="Los Angeles" aria-pressed="false">LAX<small>Los Angeles</small></button></li>
-      <li><button type="button" data-plan="dfw" data-name="Dallas Fort Worth" aria-pressed="false">DFW<small>Dallas</small></button></li>
-      <li><button type="button" data-plan="mia" data-name="Miami" aria-pressed="false">MIA<small>Miami</small></button></li>
-      <li><button type="button" data-plan="mco" data-name="Orlando" aria-pressed="false">MCO<small>Orlando</small></button></li>
-      <li><button type="button" data-plan="tpa" data-name="Tampa" aria-pressed="false">TPA<small>Tampa</small></button></li>
-      <li><button type="button" data-plan="jfk" data-name="New York JFK" aria-pressed="false">JFK<small>New York</small></button></li>
-      <li><button type="button" data-plan="lga" data-name="New York LaGuardia" aria-pressed="false">LGA<small>New York</small></button></li>
-      <li><button type="button" data-plan="ewr" data-name="Newark" aria-pressed="false">EWR<small>Newark</small></button></li>
+      <li data-plan="ord" data-name="Chicago O'Hare"><span>ORD<small>Chicago</small></span></li>
+      <li data-plan="atl" data-name="Atlanta"><span>ATL<small>Atlanta</small></span></li>
+      <li data-plan="lax" data-name="Los Angeles"><span>LAX<small>Los Angeles</small></span></li>
+      <li data-plan="dfw" data-name="Dallas Fort Worth"><span>DFW<small>Dallas</small></span></li>
+      <li data-plan="mia" data-name="Miami"><span>MIA<small>Miami</small></span></li>
+      <li data-plan="mco" data-name="Orlando"><span>MCO<small>Orlando</small></span></li>
+      <li data-plan="tpa" data-name="Tampa"><span>TPA<small>Tampa</small></span></li>
+      <li data-plan="jfk" data-name="New York JFK"><span>JFK<small>New York</small></span></li>
+      <li data-plan="lga" data-name="New York LaGuardia"><span>LGA<small>New York</small></span></li>
+      <li data-plan="ewr" data-name="Newark"><span>EWR<small>Newark</small></span></li>
       <li><span>LHR<small>London</small></span></li>
     </ul>
     <div class="grid explorer-copy">
       <h2 id="indoor-title">Indoor maps, floor by floor</h2>
       <div>
-        <p class="lead">Zoom into a supported airport and Kova switches to its floor plan. Pick a floor, or tap Browse to find gates, security, restrooms, baggage claim, food and shops.</p>
+        <p class="lead">Zoom into any of 11 major airports and Kova switches to its floor plan. Pick a floor, or tap Browse to find gates, security, restrooms, baggage claim, food and shops.</p>
         <p class="note">Theme parks, malls and stations get a Browse list of their places, too. The plans above are drawn from the same OpenStreetMap data the app uses. London Heathrow has no preview here.</p>
       </div>
     </div>
@@ -122,7 +124,7 @@ description: Indoor maps for 11 major airports, live reports from other drivers,
 </section>
 
 <section class="band">
-  <div class="band-plan">{% include_relative assets/plans/atl.svg %}</div>
+  <div class="band-plan" aria-hidden="true">{% include_relative assets/plans/atl.svg %}</div>
   <div class="wrap">
     <h2>Try Kova Maps now</h2>
     <p>No download needed on the web. Add the iPhone beta for turn-by-turn navigation.</p>

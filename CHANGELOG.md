@@ -11,7 +11,7 @@ Kova Maps uses one version number across iPhone, Android and the web.
 
 **kovamaps.com**
 - Redesigned from the ground up: one typeface, five text sizes, one spacing scale and one grid across every page, in light and dark.
-- The homepage opens on real airport plans instead of an illustration. Switch between ten airports, change floor, and highlight gates, food, shops or restrooms. The plans are drawn from the OpenStreetMap data published here for the apps.
+- The homepage opens on real airport plans instead of an illustration. Switch between ten airports, change floor where floors are mapped, and highlight gates, food, shops or restrooms. The plans are drawn from the OpenStreetMap data published here for the apps.
 - The font is served from this site, so pages no longer load anything from Google Fonts.
 - Privacy tables scroll on phones instead of overflowing, and the menu links to indoor maps.
 
