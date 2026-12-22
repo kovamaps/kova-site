@@ -56,7 +56,9 @@ function reveal(kinds) {
     const at = x - left;
     return at > 12 && at < room - 12 && !(picker && at > picker.left - 12 && y < picker.bottom + 12);
   }).length;
-  if (!spots.length || seenFrom(view.scrollLeft)) return;
+  // A pan still under way would carry on past what is in view now, so it always gets a new target.
+  const resting = Math.abs(view.scrollLeft - pan.target) <= 2;
+  if (!spots.length || (resting && seenFrom(view.scrollLeft))) return;
   const starts = spots.map(([x]) => Math.max(0, Math.min(width - room, x - room / 2)));
   const best = starts.reduce((a, b) => (seenFrom(b) > seenFrom(a) ? b : a));
   panTo(best, calm.matches ? 'auto' : 'smooth');
@@ -195,6 +197,7 @@ view.addEventListener('scroll', () => {
     pan.distance = distance;
     return;
   }
+  pan = { target: view.scrollLeft, distance: 0 };
   panned = true;
   checkPan();
 }, { passive: true });

@@ -30,10 +30,10 @@ If you use voice search, Kova Maps uses the microphone and Apple's Speech framew
 You can sign in with **Sign in with Apple** or **Google Sign-In**. If you do, Kova Maps receives an account identifier and the email address the provider shares. With Sign in with Apple, this can be a private relay address that hides your real email. Kova Maps uses the account only to back up and sync your Favorites and Recents, and to attach your traffic and speed trap reports to you.
 
 ### Traffic reports
-If you're signed in and report an incident during navigation (for example, an accident or a road closure), Kova Maps stores the report type, its location, the time, and your account identifier. Other signed-in Kova Maps users can see the report type and location, but not who filed it. Reports are hidden after about two hours and deleted from the server after about a day.
+If you're signed in and report an incident during navigation (for example, an accident or a road closure), Kova Maps stores the report type, its location, the time, and your account identifier. Other signed-in Kova Maps users can see the report type and location, but not who filed it. Reports are hidden after about two hours and deleted from the server after about a day, unless other drivers flag them (see section 3).
 
 ### Speed trap reports
-When you report a speed trap, Kova Maps saves a marker on your device for about two hours. If you're signed in, it also sends the report to Kova Maps' server, where it's handled like any other traffic report: the same details are stored, other signed-in users can see the type and location but not who filed it, it's hidden after about two hours, and it's deleted from the server after about a day. If you're not signed in, the report stays on your device.
+When you report a speed trap, Kova Maps saves a marker on your device for about two hours. If you're signed in, it also sends the report to Kova Maps' server, where it's handled like any other traffic report: the same details are stored, other signed-in users can see the type and location but not who filed it, it's hidden after about two hours, and it's deleted from the server after about a day unless other drivers flag it. If you're not signed in, the report stays on your device.
 
 ### Crash and performance diagnostics
 Kova Maps uses Apple's MetricKit to record crash and hang reports **on your device**, where you can see them under Profile > Diagnostics. Kova Maps doesn't send them anywhere. If you've opted in to share analytics with app developers in iOS settings, Apple may give me anonymous crash reports and usage statistics, under Apple's own terms.
@@ -59,11 +59,11 @@ Privacy policies: [Apple](https://www.apple.com/legal/privacy/) · [Google](http
 
 - **On your device:** until you delete it, sign out, or delete the app.
 - **Account data on Kova Maps' server:** until you delete your account. Deletion is immediate and permanent.
-- **Traffic and speed trap reports:** deleted from the server after about a day, or straight away when you delete your account.
+- **Traffic and speed trap reports:** deleted from the server after about a day, or straight away when you delete your account. The exception is a report that several other drivers flag: it's hidden from everyone's map and kept until it has been reviewed. If you delete your account before then, the report's type, location, times and number of flags are kept for that review, but not your account or who filed it.
 
 ## 4. Your choices and rights
 
-- **Delete your account:** Profile > Delete Account. This permanently deletes the account, its Favorites and Recents backup, and your traffic and speed trap reports. Favorites and Recents on your device are kept.
+- **Delete your account:** Profile > Delete Account. This permanently deletes the account, its Favorites and Recents backup, and your traffic and speed trap reports, except that a report other drivers flagged may be kept for review without your identity (see section 3). Favorites and Recents on your device are kept.
 - **Sign out** at any time. Your on-device data stays.
 - **Turn off permissions** (location, microphone, speech recognition) in iOS Settings. The features that need them stop working, and the rest of the app keeps working.
 - **Ask a question or make a request** about your data by emailing [SUPPORT EMAIL]. I'll respond within 30 days.
