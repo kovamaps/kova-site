@@ -34,7 +34,7 @@ AIRPORTS = {
     "ORD": (41.9766, -87.9024, 1530, 0.24),
     "DFW": (32.8990, -97.0403, 2700, 0.43),
     "MIA": (25.7952, -80.2790, 1900, 0.5),
-    "MCO": (28.4331, -81.3081, 1800, 0.17),
+    "MCO": (28.4289, -81.3076, 1720, 0.17),
     "TPA": (27.9780, -82.5353, 1600, 0.35),
     "JFK": (40.6440, -73.7822, 2500, 0.55),
     "LGA": (40.7738, -73.8722, 1500, 0.55),
@@ -43,6 +43,7 @@ AIRPORTS = {
 ASPECT = 520 / 1200
 MIN_DETAIL = 0.08
 MAX_UNKNOWN_GATES = 0.25
+HIDDEN = ' hidden=""'  # the page parses these files as XML, where an attribute needs a value
 
 FOOD = {"restaurant", "fast_food", "cafe", "bar", "pub", "food_court", "ice_cream"}
 FOOD_SHOPS = {"coffee", "bakery", "confectionery", "chocolate", "deli"}
@@ -216,7 +217,7 @@ def draw(code):
     unknown = len(gates.get("unknown", [])) / max(1, sum(map(len, gates.values())))
     if len(kept) > 1 and unknown <= MAX_UNKNOWN_GATES:
         body = layer("shared") + "".join(
-            f'<g data-floor="{f}"{"" if f == main else " hidden"}>{layer(f)}</g>' for f in kept)
+            f'<g data-floor="{f}"{"" if f == main else HIDDEN}>{layer(f)}</g>' for f in kept)
     else:
         kept = "all"
         for store in (shapes, dots):
@@ -226,7 +227,7 @@ def draw(code):
                     merged += [p for p in paths if p not in merged]
         gates["merged"] = [g for marks in list(gates.values()) for g in marks]
         body = layer("shared") + layer("merged")
-    svg = (f'<svg class="plan" viewBox="0 0 {width} {height}" data-focus="{focus}" preserveAspectRatio="xMidYMid slice" '
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" class="plan" viewBox="0 0 {width} {height}" data-focus="{focus}" preserveAspectRatio="xMidYMid slice" '
            f'style="--unit:{width / 1200:.3g}" role="img" aria-label="Airport floor plan">{body}</svg>\n')
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{code.lower()}.svg").write_text(svg)

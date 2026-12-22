@@ -22,6 +22,8 @@ const airports = [...document.querySelectorAll('.airports [data-plan]')].map((it
 
 let current = airports[0];
 let request = 0;
+let autoPanUntil = 0;
+let panned = false;
 
 const press = (buttons, active) => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === active)));
 
@@ -36,16 +38,26 @@ function marks(kind) {
     .filter(([x, y]) => x > 0 && x < 1 && y > 0 && y < 1);
 }
 
-// On screens narrower than the plan, bring the busiest part of a highlight into view.
-function reveal(kind) {
-  const plan = view.querySelector('.plan').clientWidth;
+// Moves the plan without counting as the reader panning it.
+function panTo(left, behavior = 'auto') {
+  autoPanUntil = performance.now() + 1000;
+  view.scrollTo({ left, behavior });
+}
+
+// On screens narrower than the plan, bring the busiest part into view, clear of the floor picker.
+function reveal(kinds) {
+  const { clientWidth: width, clientHeight: height } = view.querySelector('.plan');
   const room = view.clientWidth;
-  const spots = marks(kind).map(([x]) => x * plan);
-  const seenFrom = (left) => spots.filter((x) => x > left + 24 && x < left + room - 24).length;
-  if (seenFrom(view.scrollLeft)) return;
-  const starts = spots.map((x) => Math.max(0, Math.min(plan - room, x - room / 2)));
+  const picker = floors.hidden ? null : { left: floors.offsetLeft, bottom: floors.offsetTop + floors.offsetHeight };
+  const spots = kinds.flatMap(marks).map(([x, y]) => [x * width, y * height]);
+  const seenFrom = (left) => spots.filter(([x, y]) => {
+    const at = x - left;
+    return at > 12 && at < room - 12 && !(picker && at > picker.left - 12 && y < picker.bottom + 12);
+  }).length;
+  if (!spots.length || seenFrom(view.scrollLeft)) return;
+  const starts = spots.map(([x]) => Math.max(0, Math.min(width - room, x - room / 2)));
   const best = starts.reduce((a, b) => (seenFrom(b) > seenFrom(a) ? b : a));
-  view.scrollTo({ left: best, behavior: calm.matches ? 'auto' : 'smooth' });
+  panTo(best, calm.matches ? 'auto' : 'smooth');
 }
 
 function highlight(button) {
@@ -53,12 +65,14 @@ function highlight(button) {
   if (!button) {
     delete stage.dataset.browse;
     result.textContent = '';
+    checkPan();
     return;
   }
   const { kind } = button.dataset;
   stage.dataset.browse = kind;
   result.textContent = `${button.textContent}: ${marks(kind).length} highlighted on the plan.`;
-  reveal(kind);
+  checkPan();
+  reveal([kind]);
 }
 
 // Runs whenever the plan or floor changes: a floor with no mapped shops can't highlight them.
@@ -69,6 +83,7 @@ function refresh(floor) {
   buttons.forEach((button) => { button.disabled = !marks(button.dataset.kind).length; });
   const active = buttons.find((button) => button.getAttribute('aria-pressed') === 'true');
   if (active) highlight(active.disabled ? null : active);
+  if (!stage.dataset.browse) reveal(buttons.map((button) => button.dataset.kind));
 }
 
 function showFloor(button) {
@@ -80,8 +95,6 @@ function showFloor(button) {
 
 function setUpPlan() {
   const plan = view.querySelector('.plan');
-  view.scrollLeft = plan.clientWidth * plan.dataset.focus - view.clientWidth / 2;
-
   const groups = [...view.querySelectorAll('[data-floor]')].reverse();
   floors.replaceChildren(...groups.map((group) => {
     const button = document.createElement('button');
@@ -92,16 +105,26 @@ function setUpPlan() {
     return button;
   }));
   floors.hidden = !groups.length;
+  panTo(plan.clientWidth * plan.dataset.focus - view.clientWidth / 2);
   if (groups.length) showFloor(floors.children[groups.findIndex((group) => !group.hasAttribute('hidden'))]);
   else refresh(null);
+}
+
+// Whole and drawable: a cut-off file parses with an error, and floors need exactly one open.
+function isPlan(svg) {
+  const file = new DOMParser().parseFromString(svg, 'image/svg+xml');
+  const levels = [...file.querySelectorAll('[data-floor]')];
+  return !file.querySelector('parsererror')
+    && file.documentElement.matches('svg.plan[viewBox][data-focus]')
+    && file.querySelector('path.terminal') !== null
+    && (!levels.length || levels.filter((level) => !level.hasAttribute('hidden')).length === 1);
 }
 
 async function fetchPlan(code) {
   const response = await fetch(`/assets/plans/${code}.svg${stage.dataset.version}`);
   if (!response.ok) throw new Error(`Plan ${code}: ${response.status}`);
   const svg = await response.text();
-  const root = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement;
-  if (!root.matches('svg.plan[viewBox][data-focus]')) throw new Error(`Plan ${code} is incomplete`);
+  if (!isPlan(svg)) throw new Error(`Plan ${code} is incomplete`);
   return svg;
 }
 
@@ -144,15 +167,18 @@ browse.addEventListener('click', ({ target }) => {
   if (button) highlight(button.getAttribute('aria-pressed') === 'true' ? null : button);
 });
 
-// Say that the plan pans, until someone pans it.
-const checkPan = () => {
+// Say that the plan pans, until someone pans it. Highlights get the space to themselves.
+function checkPan() {
   const pans = view.scrollWidth > view.clientWidth;
   if (pans) view.tabIndex = 0;
   else view.removeAttribute('tabindex');
-  hint.hidden = !pans || hint.dataset.done === 'true';
-};
-const panned = () => { hint.dataset.done = 'true'; checkPan(); };
-['touchmove', 'wheel', 'keydown'].forEach((type) => view.addEventListener(type, panned, { passive: true, once: true }));
+  hint.hidden = !pans || panned || 'browse' in stage.dataset;
+}
+view.addEventListener('scroll', () => {
+  if (performance.now() < autoPanUntil) return;
+  panned = true;
+  checkPan();
+}, { passive: true });
 new ResizeObserver(checkPan).observe(view);
 
 press(airports, current);
