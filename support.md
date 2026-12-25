@@ -21,7 +21,7 @@ Go to **Settings > Privacy & Security > Location Services > Kova Maps** and choo
 For background guidance during navigation, allow **Always** location access. Kova Maps only uses it while a trip is active.
 
 **How do I delete my account?**
-Open **Profile** and tap **Delete Account**. This permanently deletes your account, your synced backup, and your traffic reports. See the [Privacy Policy](privacy).
+Open **Profile** and tap **Delete Account**. This permanently deletes your account, your synced backup, and your traffic and speed trap reports. A report other drivers flagged may be kept for review, without your identity. See the [Privacy Policy](privacy).
 
 **A speed limit, speed camera, or place is wrong.**
 Speed limits and camera locations come from [OpenStreetMap](https://www.openstreetmap.org), which anyone can correct, and places come from Apple and Google. Email me the details and I'll pass them on or fix them where I can.

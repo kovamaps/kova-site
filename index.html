@@ -3,210 +3,134 @@ title: Kova Maps
 permalink: /
 description: Indoor maps for 11 major airports, live reports from other drivers, and one account across iPhone and the web.
 ---
-<style>
-  .hero { position:relative; overflow:hidden; padding:72px 0 0; }
-  .hero::before { content:''; position:absolute; inset:-30% -10% auto; height:720px; background:radial-gradient(60% 60% at 30% 30%,rgba(14,128,156,.22),transparent 70%),radial-gradient(45% 45% at 78% 22%,rgba(250,115,77,.16),transparent 70%); pointer-events:none; }
-  .hero .wrap { position:relative; text-align:center; }
-  .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; background:var(--card); border:1px solid var(--line); color:var(--muted); font-size:13px; font-weight:600; box-shadow:var(--shadow); }
-  .eyebrow b { background:var(--brand); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .hero h1 { font-size:clamp(40px,7vw,76px); line-height:1.02; margin:22px auto 18px; max-width:900px; font-weight:800; }
-  .hero h1 span { background:var(--brand); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .hero p.lead { font-size:clamp(17px,2vw,20px); color:var(--muted); max-width:640px; margin:0 auto 32px; }
-  .ctas { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
-  .ctas .note { width:100%; color:var(--muted); font-size:13px; margin-top:4px; }
-  .showcase { position:relative; margin:56px auto 0; max-width:1080px; }
-  .browser { border-radius:16px 16px 0 0; overflow:hidden; border:1px solid var(--line); border-bottom:0; box-shadow:0 30px 80px rgba(15,23,32,.22); background:var(--card); }
-  .browser-bar { display:flex; align-items:center; gap:8px; height:38px; padding:0 14px; background:var(--bg-2); border-bottom:1px solid var(--line); }
-  .browser-bar i { width:11px; height:11px; border-radius:50%; background:#ff5f57; } .browser-bar i:nth-child(2){background:#febc2e} .browser-bar i:nth-child(3){background:#28c840}
-  .browser-bar span { margin-left:12px; font-size:12px; color:var(--muted); background:var(--card); border:1px solid var(--line); border-radius:6px; padding:2px 12px; }
-  .phone { position:absolute; right:-8px; bottom:-30px; width:220px; border-radius:32px; border:8px solid #0f1720; overflow:hidden; box-shadow:0 24px 60px rgba(15,23,32,.35); background:#0f1720; }
-  .phone img { width:100%; height:auto; }
-  .showcase img { width:100%; height:auto; }
-  .split-media img { width:100%; height:auto; }
-  .hero-phone { display:none; max-width:300px; margin:44px auto 0; border-radius:36px; border:8px solid #0f1720; overflow:hidden; box-shadow:0 24px 60px rgba(15,23,32,.3); }
-  .hero-phone img { width:100%; height:auto; display:block; }
-  section { padding:96px 0; }
-  .section-head { text-align:center; max-width:680px; margin:0 auto 48px; }
-  .section-head h2 { font-size:clamp(30px,4vw,44px); line-height:1.1; margin:0 0 12px; }
-  .section-head p { color:var(--muted); font-size:18px; margin:0; }
-  .features { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-  .feature { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px; transition:transform .2s,box-shadow .2s; }
-  .feature:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
-  .feature .ic { width:44px; height:44px; border-radius:12px; background:var(--brand); display:grid; place-items:center; margin-bottom:16px; }
-  .feature .ic svg { width:22px; height:22px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-  .feature h3 { margin:0 0 6px; font-size:18px; }
-  .feature p { margin:0; color:var(--muted); font-size:15px; }
-  .split { display:grid; grid-template-columns:1.05fr 1fr; gap:56px; align-items:center; }
-  .split.rev { grid-template-columns:1fr 1.05fr; }
-  .split.rev .split-media { order:2; }
-  .split-media img { border-radius:16px; border:1px solid var(--line); box-shadow:var(--shadow); }
-  .split h2 { font-size:clamp(28px,3.4vw,38px); line-height:1.12; margin:0 0 14px; }
-  .split p { color:var(--muted); font-size:17px; }
-  .checks { list-style:none; padding:0; margin:20px 0 0; display:grid; gap:10px; }
-  .checks li { display:flex; gap:10px; align-items:flex-start; }
-  .checks li::before { content:''; flex:none; width:20px; height:20px; margin-top:2px; border-radius:50%; background:var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat; }
-  .alt { background:var(--bg-2); }
-  .cta-band { text-align:center; border-radius:28px; padding:64px 24px; background:var(--brand); color:#fff; position:relative; overflow:hidden; }
-  .cta-band h2 { font-size:clamp(28px,4vw,42px); margin:0 0 10px; }
-  .cta-band p { margin:0 auto 28px; max-width:520px; opacity:.9; font-size:17px; }
-  .cta-band .btn { border-color:rgba(255,255,255,.35); }
-  .cta-band .btn.light { background:#fff; color:#0f1720; }
-  .cta-band .btn.ghost { background:transparent; color:#fff; }
-  .hero h1 span.warm { background:none; color:var(--warm); }
-  .features { grid-template-columns:repeat(3,1fr); }
-  .feature .ic { border-radius:12px; }
-  .more { display:grid; grid-template-columns:repeat(3,1fr); gap:10px 24px; margin:28px 0 0; padding:0; list-style:none; color:var(--muted); font-size:15px; }
-  .more li::before { content:''; display:inline-block; width:8px; height:8px; margin-right:10px; background:var(--accent); transform:rotate(45deg); border-radius:1px; }
-  .indoor { background:var(--bg-2); }
-  .airports { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; padding:0; list-style:none; }
-  .airports li { padding:8px 12px; border-radius:10px; background:var(--card); border:1px solid var(--line); font:700 14px/1 Manrope,Inter,sans-serif; letter-spacing:.04em; }
-  .airports li small { display:block; margin-top:4px; font:500 11px/1.2 Inter,sans-serif; letter-spacing:0; color:var(--muted); }
-  .floorplan { aspect-ratio:4/3; border-radius:18px; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow); position:relative; overflow:hidden; }
-  .floorplan svg { width:100%; height:100%; display:block; }
-  .floors { position:absolute; right:14px; top:14px; display:flex; flex-direction:column; gap:4px; }
-  .floors span { width:36px; height:32px; display:grid; place-items:center; border-radius:9px; background:var(--card); border:1px solid var(--line); font-weight:700; font-size:13px; }
-  .floors span.on { background:var(--accent); color:#fff; border-color:var(--accent); }
-  .promise { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-  .promise div { padding:22px; border-radius:16px; border:1px solid var(--line); }
-  .promise h3 { margin:0 0 4px; font-size:17px; }
-  .promise p { margin:0; color:var(--muted); font-size:15px; }
-  @media (max-width:900px) { .more { grid-template-columns:1fr 1fr; } .promise { grid-template-columns:1fr; } }
-  @media (max-width:900px) {
-    .features { grid-template-columns:1fr 1fr; }
-    .split, .split.rev { grid-template-columns:1fr; gap:28px; }
-    .split.rev .split-media { order:0; }
-    .phone { display:none; }
-  }
-  @media (max-width:600px) { .showcase { display:none; } .hero-phone { display:block; } .features { grid-template-columns:1fr; } section { padding:64px 0; } .hero { padding-top:48px; } .ctas .btn { width:100%; } }
-  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
-</style>
-
 <section class="hero">
-  <div class="wrap">
-    <span class="eyebrow"><b>New</b> Indoor maps for 11 major airports</span>
-    <h1>The map that knows <span>the inside,</span> <span class="warm">too.</span></h1>
-    <p class="lead">Find your gate, your coffee and your car. Kova Maps adds indoor airport maps and live reports from other drivers to fast search and directions, with one account across your iPhone and your browser.</p>
-    <div class="ctas">
-      <a class="btn primary" href="https://app.kovamaps.com" data-cta="hero">Open the web app
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn" href="https://testflight.apple.com/join/cWQN9SQm">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.1zM13.9 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>
-        Get the iPhone beta</a>
-      <span class="note">Free. No account needed to browse. The iPhone beta installs through Apple's TestFlight.</span>
-    </div>
-    <div class="showcase">
-      <div class="browser">
-        <div class="browser-bar"><i></i><i></i><i></i><span>app.kovamaps.com</span></div>
-        <picture><source media="(max-width:600px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><source type="image/webp" srcset="/assets/shot-directions-800.webp 800w, /assets/shot-directions.webp 1280w" sizes="(max-width:1100px) 92vw, 1080px"><img src="/assets/shot-directions.jpg" alt="Kova Maps on the web showing driving directions from Madison Square Garden to the Statue of Liberty with traffic" width="1280" height="800" fetchpriority="high"></picture>
+  <div class="wrap grid">
+    <h1>The map that knows the inside, too.</h1>
+    <div class="hero-copy">
+      <p class="lead">Find your gate, your coffee and your car. Kova Maps adds indoor airport maps and live reports from other drivers to fast search and directions.</p>
+      <div class="ctas">
+        <a class="btn primary" href="https://app.kovamaps.com" data-cta="hero"><span>Open <span class="roomy">the </span>web app</span></a>
+        <a class="btn" href="https://testflight.apple.com/join/cWQN9SQm">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.1zM13.9 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>
+          <span>Get <span class="roomy">the </span>iPhone beta</span></a>
       </div>
-      <div class="phone"><picture><source type="image/webp" srcset="/assets/shot-phone.webp"><img src="/assets/shot-phone.jpg" alt="Kova Maps on a phone showing the Empire State Building" width="390" height="844" loading="lazy"></picture></div>
-    </div>
-    <div class="hero-phone"><picture><source media="(min-width:601px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><source type="image/webp" srcset="/assets/shot-phone.webp"><img src="/assets/shot-phone.jpg" alt="Kova Maps on a phone showing the Empire State Building" width="390" height="844" fetchpriority="high"></picture></div>
-  </div>
-</section>
-
-<section class="indoor" id="indoor">
-  <div class="wrap split">
-    <div>
-      <h2>Indoor maps, floor by floor</h2>
-      <p>Zoom into a supported airport and Kova switches to its floor plan. Pick a floor, or tap Browse to find gates, security, restrooms, baggage claim, food and shops.</p>
-      <ul class="airports" aria-label="Airports with indoor maps">
-        <li>ATL<small>Atlanta</small></li><li>LAX<small>Los Angeles</small></li><li>ORD<small>Chicago</small></li><li>DFW<small>Dallas</small></li><li>MIA<small>Miami</small></li><li>MCO<small>Orlando</small></li><li>TPA<small>Tampa</small></li><li>JFK<small>New York</small></li><li>LGA<small>New York</small></li><li>EWR<small>Newark</small></li><li>LHR<small>London</small></li>
-      </ul>
-      <p style="font-size:14px;margin-top:16px">Theme parks, malls and stations get a Browse list of their places, too.</p>
-    </div>
-    <div class="floorplan" role="img" aria-label="Illustration of an airport floor plan with a floor picker">
-      <svg viewBox="0 0 400 300" aria-hidden="true">
-        <rect width="400" height="300" fill="var(--bg-2)"/>
-        <path d="M40 150 H360" stroke="var(--line)" stroke-width="44" stroke-linecap="round"/>
-        <g fill="var(--card)" stroke="var(--line)" stroke-width="2">
-          <rect x="60" y="60" width="70" height="56" rx="8"/><rect x="150" y="60" width="70" height="56" rx="8"/><rect x="240" y="60" width="90" height="56" rx="8"/>
-          <rect x="60" y="184" width="100" height="56" rx="8"/><rect x="180" y="184" width="60" height="56" rx="8"/><rect x="260" y="184" width="70" height="56" rx="8"/>
-        </g>
-        <g fill="var(--accent)"><circle cx="95" cy="88" r="7"/><circle cx="295" cy="212" r="7"/><circle cx="210" cy="212" r="7"/></g>
-        <path d="M200 120 L212 140 L200 156 L188 140 Z" fill="var(--warm)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
-        <g font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="var(--muted)"><text x="70" y="108">Gate B12</text><text x="160" y="108">Security</text><text x="250" y="108">Baggage claim</text><text x="70" y="232">Food court</text><text x="188" y="232">Restrooms</text><text x="268" y="232">Shops</text></g>
-      </svg>
-      <div class="floors" aria-hidden="true"><span>3</span><span class="on">2</span><span>1</span></div>
+      <p class="note" style="margin-top:16px">Free. No account needed to browse. The iPhone beta installs through Apple's TestFlight.</p>
     </div>
   </div>
 </section>
 
-<section id="features">
+<section class="explorer" id="indoor" aria-labelledby="indoor-title">
   <div class="wrap">
-    <div class="section-head">
-      <h2>Everything you need to get around</h2>
-      <p>Built on Mapbox and enriched with place details, transit and live traffic.</p>
+    <div class="stage" id="stage" data-version="?v={{ site.site_version }}">
+      <div class="stage-bar">
+        <p class="place" role="status">Chicago O'Hare, floor 1</p>
+        <p class="result sr-only" role="status"></p>
+        <div class="browse" role="group" aria-label="Highlight on the plan" hidden>
+          <button type="button" data-kind="gate" aria-pressed="false">Gates</button>
+          <button type="button" data-kind="food" aria-pressed="false">Food</button>
+          <button type="button" data-kind="shop" aria-pressed="false">Shops</button>
+          <button type="button" data-kind="restroom" aria-pressed="false">Restrooms</button>
+        </div>
+      </div>
+      <div class="stage-map">
+        <div class="stage-view">{% include_relative assets/plans/ord.svg %}</div>
+        <div class="floors" role="group" aria-label="Floor" hidden></div>
+        <p class="hint" hidden>Scroll sideways for more</p>
+      </div>
     </div>
-    <div class="features">
-      <div class="feature"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Live traffic routes</h3><p>Routes coloured by congestion, alternatives side by side, and times for driving, transit, walking and cycling.</p></div>
-      <div class="feature"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></div><h3>Reports from other drivers</h3><p>Accidents, hazards, closures and speed traps that other Kova drivers report show up on your map.</p></div>
-      <div class="feature"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><h3>Saved everywhere</h3><p>Sign in once, and your Home, Work, saved places and recents follow you between iPhone and web.</p></div>
-    </div>
-    <ul class="more">
-      <li>Photos, ratings, hours and reviews</li>
-      <li>Transit legs in their line colours</li>
-      <li>Lane arrows and posted speed limits</li>
-      <li>Leave now, depart at or arrive by</li>
-      <li>Multiple stops in any order</li>
-      <li>CarPlay and Live Activities on iPhone</li>
+    <ul class="airports" aria-label="Airport plans to preview">
+      <li data-plan="ord" data-name="Chicago O'Hare"><span>ORD<small>Chicago</small></span></li>
+      <li data-plan="atl" data-name="Atlanta"><span>ATL<small>Atlanta</small></span></li>
+      <li data-plan="lax" data-name="Los Angeles"><span>LAX<small>Los Angeles</small></span></li>
+      <li data-plan="dfw" data-name="Dallas Fort Worth"><span>DFW<small>Dallas</small></span></li>
+      <li data-plan="mia" data-name="Miami"><span>MIA<small>Miami</small></span></li>
+      <li data-plan="mco" data-name="Orlando"><span>MCO<small>Orlando</small></span></li>
+      <li data-plan="tpa" data-name="Tampa"><span>TPA<small>Tampa</small></span></li>
+      <li data-plan="jfk" data-name="New York JFK"><span>JFK<small>New York</small></span></li>
+      <li data-plan="lga" data-name="New York LaGuardia"><span>LGA<small>New York</small></span></li>
+      <li data-plan="ewr" data-name="Newark"><span>EWR<small>Newark</small></span></li>
     </ul>
+    <div class="grid explorer-copy">
+      <h2 id="indoor-title">Indoor maps, floor by floor</h2>
+      <div>
+        <p class="lead">Zoom into any of 11 major airports and Kova switches to its floor plan. Pick a floor, or tap Browse to find gates, security, restrooms, baggage claim, food and shops.</p>
+        <p class="note">Theme parks, malls and stations get a Browse list of their places, too. The plans above are drawn from the same OpenStreetMap data the app uses. The app also maps London Heathrow, which has no preview here.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap split">
-    <div class="split-media"><picture><source type="image/webp" srcset="/assets/shot-place-800.webp 800w, /assets/shot-place.webp 1280w" sizes="(max-width:900px) 92vw, 560px"><img src="/assets/shot-place.jpg" alt="Kova Maps place panel for the Empire State Building with photos, rating and actions" width="1280" height="800" loading="lazy"></picture></div>
-    <div>
-      <h2>Every place, in detail</h2>
-      <p>Open any spot on the map to see what it is really like before you go.</p>
-      <ul class="checks">
-        <li>Photo gallery, rating and reviews</li>
-        <li>Open hours, website and phone in one tap</li>
-        <li>Save it, share a link, or send it to your phone</li>
-        <li>Category chips for food, coffee, gas, EV charging and more</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap split rev">
-    <div class="split-media"><picture><source type="image/webp" srcset="/assets/shot-directions-800.webp 800w, /assets/shot-directions.webp 1280w" sizes="(max-width:900px) 92vw, 560px"><img src="/assets/shot-directions.jpg" alt="Directions with route options and live traffic" width="1280" height="800" loading="lazy"></picture></div>
-    <div>
+<section class="section" id="features">
+  <div class="wrap grid directions">
+    <div class="copy">
       <h2>Pick the best way there</h2>
-      <p>Compare every mode at a glance, then dig into the route that fits.</p>
-      <ul class="checks">
+      <p class="lead">Compare every mode at a glance, then dig into the route that fits.</p>
+      <ul>
+        <li>Driving, transit, walking and cycling times</li>
         <li>Leave now, depart at, or arrive by</li>
         <li>Multiple stops in any order</li>
-        <li>Turn-by-turn on iPhone, with CarPlay and Live Activities</li>
-        <li>Indoor maps for 11 major airports, plus malls and stations</li>
       </ul>
+    </div>
+    <picture class="shot"><source type="image/webp" srcset="/assets/shot-directions-800.webp 800w, /assets/shot-directions.webp 1280w" sizes="(max-width:900px) 92vw, 800px"><img src="/assets/shot-directions.jpg" alt="Kova Maps on the web showing driving directions from Madison Square Garden to the Statue of Liberty with traffic" width="1280" height="800" loading="lazy"></picture>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid split-head">
+      <h2>Every place, in detail</h2>
+      <p class="lead">Open any spot on the map to see what it is really like before you go.</p>
+    </div>
+    <div class="places">
+      <picture class="shot web"><source type="image/webp" srcset="/assets/shot-place-800.webp 800w, /assets/shot-place.webp 1280w" sizes="910px"><img src="/assets/shot-place.jpg" alt="Kova Maps place panel for the Empire State Building with photos, rating and actions" width="1280" height="800" loading="lazy"></picture>
+      <picture class="shot phone"><source type="image/webp" srcset="/assets/shot-phone.webp"><img src="/assets/shot-phone.jpg" alt="Kova Maps on a phone showing the Empire State Building" width="390" height="844" loading="lazy"></picture>
+    </div>
+    <ul class="quad">
+      <li>Photo gallery, rating and reviews</li>
+      <li>Open hours, website and phone in one tap</li>
+      <li>Save it, share a link, or send it to your phone</li>
+      <li>Category chips for food, coffee, gas, EV charging and more</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid">
+    <div class="more-head">
+      <h2>Everything you need to get around</h2>
+      <p class="lead">Built on Mapbox and enriched with place details, transit and live traffic.</p>
+    </div>
+    <div class="more">
+      <div class="fact"><h3>Live traffic routes</h3><p>Routes coloured by congestion, with alternatives side by side.</p></div>
+      <div class="fact"><h3>Reports from other drivers</h3><p>Accidents, hazards, closures and speed traps that other Kova drivers report show up on your map when you're signed in.</p></div>
+      <div class="fact"><h3>Saved everywhere</h3><p>Sign in once, and your Home, Work, saved places and recents follow you between iPhone and web.</p></div>
+      <div class="fact"><h3>Lanes and limits</h3><p>Lane arrows and posted speed limits along your route.</p></div>
+      <div class="fact"><h3>Transit</h3><p>Transit legs are drawn in their line colours.</p></div>
+      <div class="fact"><h3>In the car</h3><p>Turn-by-turn on iPhone, with CarPlay and Live Activities.</p></div>
     </div>
   </div>
 </section>
 
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head"><h2>Your trips stay yours</h2></div>
+<section class="section">
+  <div class="wrap"><div class="panel">
+    <h2>Your trips stay yours</h2>
     <div class="promise">
       <div><h3>No ads</h3><p>No advertising or analytics SDKs, on iPhone or the web.</p></div>
       <div><h3>No tracking</h3><p>Kova doesn't follow you across other apps or websites.</p></div>
       <div><h3>No data sales</h3><p>Your information is never sold or rented. <a href="/privacy">Read the privacy policy</a>.</p></div>
     </div>
-  </div>
+  </div></div>
 </section>
 
-<section>
+<section class="band">
+  <div class="band-plan" aria-hidden="true">{% include_relative assets/plans/atl.svg %}</div>
   <div class="wrap">
-    <div class="cta-band">
-      <h2>Try Kova Maps now</h2>
-      <p>No download needed on the web. Add the iPhone beta for turn-by-turn navigation.</p>
-      <div class="ctas">
-        <a class="btn light" href="https://app.kovamaps.com" data-cta="footer">Open the web app</a>
-        <a class="btn ghost" href="https://testflight.apple.com/join/cWQN9SQm">Get the iPhone beta</a>
-      </div>
+    <h2>Try Kova Maps now</h2>
+    <p>No download needed on the web. Add the iPhone beta for turn-by-turn navigation.</p>
+    <div class="ctas">
+      <a class="btn primary" href="https://app.kovamaps.com" data-cta="footer">Open the web app</a>
+      <a class="btn" href="https://testflight.apple.com/join/cWQN9SQm">Get the iPhone beta</a>
     </div>
   </div>
 </section>
+<script type="module" src="/assets/explorer.js?v={{ site.site_version }}"></script>
